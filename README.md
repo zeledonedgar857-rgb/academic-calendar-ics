@@ -12,6 +12,12 @@ python3 academic_calendar.py example.csv agenda.ics
 
 El CSV debe estar en UTF-8 y tener las columnas `titulo`, `materia` y `fecha`. Usa fechas `AAAA-MM-DD`. Cada fila crea un evento de día completo. La salida debe ser un archivo nuevo para evitar sobrescribir datos. Los identificadores se mantienen al repetir la misma entrada en el mismo orden.
 
+## Pruebas
+
+```bash
+python3 -m unittest -v
+```
+
 ## Alcance
 
 Esta versión exporta eventos de día completo. No incluye sincronización automática, horarios ni conexión con Yaskly. El archivo generado puede contener información personal. Compártelo solo con quien corresponda.

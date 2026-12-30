@@ -38,10 +38,10 @@ def convert(rows, now=None):
             raise ValueError(f'Fila {number}: se requieren titulo y fecha válida AAAA-MM-DD') from None
         uid = hashlib.sha256(f'{number}\0{title}\0{subject}\0{raw_date}'.encode()).hexdigest()
         lines.extend(['BEGIN:VEVENT', f'UID:{uid}@academic-calendar-ics', f'DTSTAMP:{stamp}',
-                      f'DTSTART;VALUE=DATE:{day:%Y%m%d}',
-                      f'DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}',
-                      'SUMMARY:' + escape_text(title.replace('\r', '')),
-                      'DESCRIPTION:' + escape_text(subject.replace('\r', '')), 'END:VEVENT'])
+                      f'DTSTART;VALUE=DATE:{day.isoformat().replace("-", "")}',
+                      f'DTEND;VALUE=DATE:{(day + timedelta(days=1)).isoformat().replace("-", "")}',
+                      'SUMMARY:' + escape_text(title.replace('\r\n', '\n').replace('\r', '\n')),
+                      'DESCRIPTION:' + escape_text(subject.replace('\r\n', '\n').replace('\r', '\n')), 'END:VEVENT'])
     lines.append('END:VCALENDAR')
     return '\r\n'.join(map(fold_line, lines)) + '\r\n'
 
